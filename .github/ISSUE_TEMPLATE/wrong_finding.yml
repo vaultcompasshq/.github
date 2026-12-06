@@ -1,0 +1,36 @@
+name: Wrong or missed finding
+description: A gate flagged something it should not have, or missed something it should have caught
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste real secrets or private package names.** Use redacted or test-shaped values only.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Which is it?
+      options:
+        - Flagged something that is fine (false positive)
+        - Missed something real (false negative)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule or finding id (from the output), if there is one
+    validations:
+      required: false
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal redacted example
+      description: The smallest input that shows it, and the file type or context (test fixture, public config, generated code).
+    validations:
+      required: true
